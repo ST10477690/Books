@@ -1,14 +1,14 @@
 import { StatusBar } from 'expo-status-bar';
 import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-// one clean import for RN components
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+// ✅ One clean import for RN components:
 import { StyleSheet, Text, View, Button } from 'react-native';
 
 const Stack = createNativeStackNavigator();
 
 // Home Screen
-function HomeScreen({ navigation }) {
+function HomeScreen({ navigation }): React.JSX.Element {
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>Welcome to My Book App</Text>
@@ -36,16 +36,12 @@ function BooksScreen() {
 
 export default function App() {
   return (
-    <>
-      {/* ✅ render the StatusBar so the import isn’t unused */}
-      <StatusBar style="auto" />
-      <NavigationContainer>
-        <Stack.Navigator initialRouteName="Home">
-          <Stack.Screen name="Home" component={HomeScreen} />
-          <Stack.Screen name="Books" component={BooksScreen} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Home">
+        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="Books" component={BooksScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
